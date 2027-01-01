@@ -5,6 +5,8 @@ const path = require('path');
 const http = require('http');
 const readline = require('readline');
 const mc = require('./minecraft');
+const auth = require('./auth');
+const files = require('./files');
 
 const SITE = path.join(__dirname, '..');
 const CONFIG = path.join(__dirname, 'config.json');
@@ -76,14 +78,39 @@ async function api(req, res, url) {
     try { versions = await mc.listVersions(); } catch (e) { console.warn(e.message); }
     return send(res, 200, { real: true, software: mc.SOFTWARE, versions, maxRamGB: mc.maxRam(), lan: lanAddresses() });
   }
+  if (/^\/api\/(signup|login)$/.test(url.pathname) && method === 'POST') {
+    return send(res, 200, auth.enter(url.pathname.slice(5), await readBody(req)));
+  }
+  const me = auth.who(req.headers['x-token']);
+  if (!me) return send(res, 401, { error: 'Please log in.' });
+  if (url.pathname === '/api/me') return send(res, 200, me);
+  if (url.pathname.startsWith('/api/admin')) {
+    if (!me.admin) return send(res, 403, { error: 'Admin only.' });
+    if (method === 'POST') auth.credit((await readBody(req)).name);
+    return send(res, 200, auth.all().map((u) => ({ ...u, servers: mc.list().filter((x) => x.owner === u.name || (u.admin && !x.owner)) })));
+  }
+  const mine = (x) => x.owner === me.name || me.admin;
   if (url.pathname === '/api/servers') {
-    if (method === 'GET') return send(res, 200, mc.list());
-    if (method === 'POST') return send(res, 201, await mc.create(await readBody(req)));
+    if (method === 'GET') return send(res, 200, mc.list().filter(mine));
+    if (method === 'POST') {
+      const made = await mc.create(await readBody(req));
+      mc.setOwner(made.id, me.name);
+      return send(res, 201, made);
+    }
   }
 
-  const m = /^\/api\/servers\/([0-9a-f]{12})(?:\/(start|stop|command|console|properties))?$/.exec(url.pathname);
+  const f = /^\/api\/servers\/([0-9a-f]{12})\/(files|install)$/.exec(url.pathname);
+  if (f) {
+    const server = mc.list().find((x) => x.id === f[1] && mine(x));
+    if (!server) return send(res, 403, { error: 'Not your server.' });
+    if (method !== 'GET' && !me.admin) return send(res, 403, { error: 'Only the admin can change files.' });
+    return send(res, 200, await files(req, url, server, f[2]));
+  }
+  const m = /^\/api\/servers\/([0-9a-f]{12})(?:\/(start|stop|restart|command|console|properties))?$/.exec(url.pathname);
   if (m) {
     const [, id, action] = m;
+    if (!mc.list().some((x) => x.id === id && mine(x))) return send(res, 403, { error: 'Not your server.' });
+    if (action === 'restart' && method === 'POST') { mc.restart(id); return send(res, 202, {}); }
     if (!action && method === 'DELETE') { mc.remove(id); return send(res, 200, {}); }
     if (action === 'start' && method === 'POST') {
       mc.start(id).catch((e) => console.warn(e.message)); // ang error ay lalabas sa dashboard
@@ -122,7 +149,7 @@ async function handle(req, res) {
       if (req.method === 'OPTIONS') { // tanong muna ng browser bago ang totoong request
         res.writeHead(204, {
           'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE',
-          'Access-Control-Allow-Headers': 'content-type, x-zyrox',
+          'Access-Control-Allow-Headers': 'content-type, x-zyrox, x-token',
           'Access-Control-Allow-Private-Network': 'true',
         });
         return res.end();

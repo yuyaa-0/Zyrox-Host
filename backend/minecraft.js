@@ -70,6 +70,8 @@ function view(s) {
     status: r.status,
     error: r.error,
     players: [...r.players],
+    seen: s.seen || {},
+    owner: s.owner,
     startedAt: r.startedAt,
     folder: folder(s),
   };
@@ -333,8 +335,10 @@ async function start(id) {
             r.startedAt = Date.now();
           } else if ((m = /\]: (\w{1,16}) joined the game$/.exec(line))) {
             r.players.add(m[1]);
+            const s = find(id); (s.seen ||= {})[m[1]] = Date.now(); saveDb();
           } else if ((m = /\]: (\w{1,16}) left the game$/.exec(line))) {
             r.players.delete(m[1]);
+            const s = find(id); (s.seen ||= {})[m[1]] = Date.now(); saveDb();
           }
         }
       };
@@ -413,4 +417,14 @@ module.exports = {
   init, SOFTWARE, UserError, maxRam, listVersions, create, start, stop, command, remove,
   consoleLines, readProperties, writeProperties, stopAll,
   list: () => servers.map(view),
+};
+
+module.exports.setOwner = (id, owner) => { find(id).owner = owner; saveDb(); };
+module.exports.restart = (id) => {
+  module.exports.stop(id);
+  const wait = setInterval(() => {
+    if (rt(id).status === 'stopping') return;
+    clearInterval(wait);
+    start(id).catch((e) => console.warn(e.message));
+  }, 1000);
 };

@@ -58,3 +58,14 @@ header .wrap{justify-content:center}.top-link{display:flex;align-items:center;pa
 .stat .ic{width:40px;height:40px;color:var(--c)}.stat h2{font-size:2rem}#gate{max-width:400px;margin:12vh auto;text-align:center}
 @media(max-width:760px){.dash{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.group{display:none}.admin{grid-template-columns:minmax(0,1fr);padding:12px}.admin nav{position:static;flex-direction:row;overflow-x:auto}.menu{flex:none}}
 .main-d h3,.main-d .mute{overflow-wrap:anywhere}
+
+button.danger,button.main.danger{background:linear-gradient(135deg,#f43f5e,#b91c1c);color:#fff;border:0;box-shadow:0 4px 0 #7f1d1d,0 8px 22px #ef444466}
+.acts{display:inline-flex;gap:8px}
+.click{cursor:pointer;transition:border-color .15s,translate .15s}.click:hover,.click:focus-visible{border-color:var(--c);translate:4px 0}
+.ic svg{filter:drop-shadow(0 0 5px currentColor)}.ic path{fill:currentColor;fill-opacity:.22}
+.stats h2{font-family:Rubik,sans-serif}
+dialog.card{color:var(--ink);width:min(520px,92vw)}dialog::backdrop{background:#000b}dialog .full{display:block;width:100%;margin:8px 0}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.grid .card{margin:0}
+.mod img{width:48px;height:48px;border-radius:8px}
+.frow{display:flex;justify-content:space-between;gap:8px;padding:8px}.fname{overflow-wrap:anywhere}
