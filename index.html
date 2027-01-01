@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZYROX HOST</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<section id="login" class="wrap"><div class="card"><div class="brand"><span class="logo"></span>ZYROX HOST</div>
+<h3>Log in or create an account</h3><p class="mute">Only Gmail accounts are accepted.</p>
+<div id="gbtn" style="display:flex;justify-content:center"></div><button id="demo" class="full">Try the demo (no account)</button>
+<p id="lmsg" role="status" class="mute"></p></div></section>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="app" hidden>
+<header><div class="wrap"><div class="brand"><span class="logo"></span>ZYROX HOST</div><a class="top-link" data-icon="mod" href="#plans">Plans</a><a class="top-link" data-icon="wallet" href="#wallet">Wallet</a><a class="top-link" data-icon="plus" href="#new">Create server</a><a class="top-link" data-icon="srv" href="#servers">My servers</a><small id="who"></small><button id="out">Log out</button></div></header>
+<main class="wrap"><section id="pnew" class="page">
+<div style="text-align:center;padding:36px 0"><h1 style="font-size:clamp(1.9rem,6vw,3rem)">Create your own Minecraft server</h1><p class="mute">Just a few steps, no credit card.</p><div id="ip">ikaw<b>.zyrox.gg</b></div></div>
+<form id="create" class="cols"><div class="card">
+<h3><span class="num">1</span>Server name</h3><input id="n" required maxlength="50" aria-label="Server name"><small id="nc">0/50</small><div class="row" id="sug"></div><br>
+<h3><span class="num">2</span>Subdomain</h3><div class="dom"><input id="s" required minlength="3" maxlength="28" pattern="[a-z0-9\-]+" aria-label="Subdomain"><b>.zyrox.gg</b></div><small id="av">3–28 lowercase letters, numbers or hyphens.</small><br><br>
+<h3><span class="num">3</span>Location</h3><div class="tiles" id="loc"></div><br>
+<h3><span class="num">4</span>Software and version</h3><div class="tiles" id="soft"></div><div class="row"><select id="v" aria-label="Version"><option>Latest</option><option>1.21.1</option><option>1.20.4</option><option>1.16.5</option><option>1.8.9</option></select></div><br>
+<h3><span class="num">5</span>Description</h3><textarea id="d" rows="3" maxlength="200" placeholder="A short description of your server (optional)" aria-label="Description"></textarea><small id="dc">0/200</small></div>
+<aside><div class="card" id="pcard"></div><div class="card"><h3>Extras (optional)</h3><label><input type="checkbox"> Daily backup, ₱99/month</label><br><label><input type="checkbox"> Priority support, ₱149/month</label></div>
+<div class="card"><label><input type="checkbox" required> I agree to the ZYROX HOST rules</label><button class="main full">Launch server</button><p id="msg" role="status"></p></div>
+<div class="card"><h3>Included</h3>Auto-start<br>One-click plugins and modpacks<br>File manager and SFTP<br>Custom subdomain</div></aside></form>
+</section><section id="pplans" class="page" hidden></section><section id="px" class="page" hidden></section><section id="pmine" class="page" hidden></section><section id="pdash" class="page" hidden></section><p class="mute">Demo: stats are samples and no real server is running. Not affiliated with Mojang or Microsoft.</p></main></div>
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/logo.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/create-server.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/plans.js"></script>
+<script src="js/forms.js"></script>
+<script src="js/wallet.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/app.js"></script>
+<script src="js/real.js"></script>
+</body></html>

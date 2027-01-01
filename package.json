@@ -1,0 +1,6 @@
+{
+  "name": "zyrox-host",
+  "private": true,
+  "scripts": { "start": "node backend/server.js" },
+  "engines": { "node": ">=18" }
+}
